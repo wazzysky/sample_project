@@ -167,7 +167,6 @@ void udp_status_send_task(void *pvParameters) {
         multi_msg.robot_id = ROBOT_ID;
         multi_msg.team = ZSS_New_Team_BLUE;
         
-        // ★ 核心替换：读取底层 STM32 传上来的真实传感器数据，并放大 10 倍！
         multi_msg.battery = (int32_t)(my_robot.device.battery_vol.load() * 10.0f);
         multi_msg.capacitance = (int32_t)(my_robot.device.cap_vol.load() * 10.0f);
         multi_msg.infrared = my_robot.device.have_infrare.load();        
@@ -259,7 +258,6 @@ static void wifi_event_handler(void* arg, esp_event_base_t event_base, int32_t e
 }
 
 extern "C" void app_main(void) {
-    // 初始化队列：长度为 5 个指令，每个大小为 ZSS_New_Robot_Command 结构体的大小
     cmd_queue = xQueueCreate(5, sizeof(ZSS_New_Robot_Command));
 
     xTaskCreate(robot_control_task, "control", 4096, NULL, 6, NULL); // 创建底盘控制任务

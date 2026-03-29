@@ -7,7 +7,6 @@
 
 static const char *TAG = "DEVICE_HW";
 
-// 定义与 STM32 通讯的 SPI 引脚 (请根据你的实际飞线情况修改)
 #define PIN_NUM_MISO 2
 #define PIN_NUM_MOSI 7
 #define PIN_NUM_CLK  6
@@ -65,7 +64,6 @@ void DeviceESP32::read_write_stm32() {
     tx.use_imu = use_imu.load();
 
     for(int i = 0; i < 3; i++) {
-        // 与你原来的逻辑一致，w轴(索引2)乘100，xy轴乘1000
         if(i == 2) {
             tx.vel[i] = (int16_t)(vel_all[i].load() * 100);
         } else {
@@ -82,11 +80,10 @@ void DeviceESP32::read_write_stm32() {
     t.tx_buffer = tx_data_spi;
     t.rx_buffer = rx_data_spi; 
 
-    // 阻塞式传输 (因为使用了 DMA 且时钟高达10MHz，32字节传输仅需约 30 微秒)
+    // 阻塞式传输 
     esp_err_t ret = spi_device_transmit(spi_handle, &t); 
 
     if (ret == ESP_OK) {
-        // 3. 解包 STM32 返回的数据
         memcpy(&rx, rx_data_spi, sizeof(rx));
 
         have_imu.store(rx.imu_online);
@@ -131,10 +128,6 @@ float DeviceESP32::shoot_chip(bool kick_mode, float kick_discharge_time) {
         // 激活动力引脚
         gpio_set_level(kick_gpio, 1);
         
-        // 【关键点】在 Linux 下你使用的是 std::this_thread::sleep_for(microseconds)
-        // 在 FreeRTOS 中，vTaskDelay 的最小单位是 1ms (甚至 10ms，取决于配置)
-        // RoboCup 踢球的放电时间通常极短（几千微秒以内），所以必须使用底层的 ROM 延时！
-        // 这种延时虽然会占用 CPU 几个毫秒，但能保证放电时间的极致精确。
         esp_rom_delay_us((uint32_t)kick_discharge_time); 
         
         // 关闭动力引脚
