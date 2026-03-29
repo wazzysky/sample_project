@@ -1,0 +1,2 @@
+# 里程计位姿历史队列长度，给个10基本够用
+ZSS.New.Odom.poses max_count:10

@@ -1,0 +1,3 @@
+# 限制单支队伍最多接收 16 个机器人的视觉数据
+Vision_DetectionFrame.robots_yellow max_count:16
+Vision_DetectionFrame.robots_blue max_count:16

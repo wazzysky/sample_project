@@ -1,0 +1,12 @@
+# UUID 字符串最大长度分配 40 字节 (标准 UUID 是 36 字节)
+ZSS.New.Multicast_Status.uuid max_size:40
+
+# 机器人底盘状态：4个轮子，最多16个IMU浮点数，4个真实位姿数据
+ZSS.New.Robot_Status.wheel_encoder max_count:4
+ZSS.New.Robot_Status.imu_data max_count:16
+ZSS.New.Robot_Status.real_pose max_count:4
+
+# 比赛指令：最多包含16台机器人的命令，最多4个PID参数
+ZSS.New.Robots_Status.robots_status max_count:16
+ZSS.New.Robots_Command.command max_count:16
+ZSS.New.Robot_Command.angle_pid max_count:4
